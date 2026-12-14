@@ -1,6 +1,5 @@
 import pathlib
 import random
-
 from life import GameOfLife
 
 
@@ -15,9 +14,9 @@ def test_create_grid():
 
 def test_neighbours():
     life = GameOfLife((5, 5), randomize=False)
-    assert len(life.get_neighbours((0, 0))) == 3     # угол
-    assert len(life.get_neighbours((2, 2))) == 8     # центр
-    assert len(life.get_neighbours((0, 2))) == 5     # край
+    assert len(life.get_neighbours((0, 0))) == 3
+    assert len(life.get_neighbours((2, 2))) == 8
+    assert len(life.get_neighbours((0, 2))) == 5
     print("✅ get_neighbours OK")
 
 
@@ -33,9 +32,9 @@ def test_next_generation_glider():
     life.step()
     expected = [
         [0, 0, 0, 0, 0],
-        [0, 0, 1, 0, 0],
-        [0, 0, 0, 1, 0],
-        [0, 1, 1, 1, 0],
+        [1, 0, 1, 0, 0],
+        [0, 1, 1, 0, 0],
+        [0, 1, 0, 0, 0],
         [0, 0, 0, 0, 0],
     ]
     assert life.curr_generation == expected
