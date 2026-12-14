@@ -1,10 +1,11 @@
-import random
-import pathlib
 import abc
 import curses
+import pathlib
+import random
+from typing import List, Optional, Tuple
+
 import pygame
 from pygame.locals import *
-from typing import List, Tuple, Optional
 
 Cell = Tuple[int, int]
 Cells = List[Cell]
